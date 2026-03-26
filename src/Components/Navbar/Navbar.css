@@ -1,0 +1,100 @@
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* penting */
+    padding: 20px 50px;
+}
+.navbar-logo {
+    position: static; /* reset dari mobile */
+    transform: none;
+}
+.nav-menu{
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 60px;
+    font-size: 20px;
+}
+.nav-connect{
+    padding: 20px 40px;
+    border-radius: 50px;
+    background: linear-gradient(267deg, #EE49FD 0.36%, #6157FF 102.06%);
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+.nav-connect:hover{
+    transform: scale(1.05);
+}
+.navbar-logo:hover{
+    transform: scale(1.12);
+    transition: 0.5s;
+}
+.nav-menu li{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+.nav-menu li img{
+    display: flex;
+    margin: auto;
+}
+.anchor-link{
+    text-decoration: none;
+    color: white;
+}
+
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        justify-content: center;
+        position: relative;
+        padding: 20px 20px;
+    }
+
+    .hamburger {
+        display: block;
+        position: absolute;
+        left: 20px;
+    }
+
+    .nav-connect {
+        display: none; /* hide tombol kanan */
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 60%;
+        height: 100vh;
+        background: #111;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: 0.4s;
+        z-index: 100;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-menu li {
+        font-size: 20px;
+    }
+
+    .navbar-logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
